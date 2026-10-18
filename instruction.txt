@@ -1,0 +1,41 @@
+node -v ==> affiche version de Node.js
+npm -v ==> affiche version de Node
+# git --version ==> affiche version de git
+python3 --version ==> affiche version de python
+
+mkdir -p ~/dev/scout-ol/backend ==> création de l'environnement backend
+cd ~/dev/scout-ol/backend ==> me place dans le dossier
+python3 -m venv .venv ==> création environnement virtuel
+source .venv/bin/activate ==> activation environnement
+which python ==> vérification
+
+pip install "fastapi[standard]"
+pip show fastapi ==> affiche la fiche du paquet
+pip freeze > requirements.txt ==> liste tout les paquets installer avec la version
+echo ".venv/" > .gitignore  ==> ignore .venv car trop lourd et propre au mac
+ls -a ==> liste les fichiers même cachés
+
+# A exécuter à chaque fois avant de commencer
+cd ~/dev/scout-ol/backend
+source .venv/bin/activate
+fastapi dev main.py
+
+# Lien API
+http://127.0.0.1:8000/api/sante
+
+# Lecture API
+@app.get("/api/sante") ==> si on me demande l'adresse
+def lister_poste(): ==> alors j'execute cette fonction
+    return {"statut": "cuisine ouverte"} ==> qui répond ok
+
+# SAVE GIT
+git config --global user.name "Khalis Kodat"
+git config --global user.email "kodat.khalis.38@gmail.com"
+
+cd ~/dev/scout-ol ==> on se place au bon endroit
+echo "__pycache__/" > .gitignore ==> ne pas save
+echo ".DS_Store" >> .gitignore ==> ne pas save
+git init ==> fichier caché a ignorer
+git add . ==> on chosit tout ce qui reste dans le dossier
+git status ==> verification avant la save
+
