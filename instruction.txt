@@ -1,3 +1,5 @@
+----- Initialisation backend -----
+
 node -v ==> affiche version de Node.js
 npm -v ==> affiche version de Node
 # git --version ==> affiche version de git
@@ -15,20 +17,24 @@ pip freeze > requirements.txt ==> liste tout les paquets installer avec la versi
 echo ".venv/" > .gitignore  ==> ignore .venv car trop lourd et propre au mac
 ls -a ==> liste les fichiers même cachés
 
-# A exécuter à chaque fois avant de commencer
+----- A exécuter à chaque fois avant de commencer -----
+
 cd ~/dev/scout-ol/backend
 source .venv/bin/activate
 fastapi dev main.py
 
-# Lien API
+----- Lien API -----
+
 http://127.0.0.1:8000/api/sante
 
-# Lecture API
+----- Lecture API -----
+
 @app.get("/api/sante") ==> si on me demande l'adresse
 def lister_poste(): ==> alors j'execute cette fonction
     return {"statut": "cuisine ouverte"} ==> qui répond ok
 
-# SAVE GIT
+----- SAVE GIT -----
+
 git config --global user.name "Khalis Kodat"
 git config --global user.email "kodat.khalis.38@gmail.com"
 
@@ -38,4 +44,17 @@ echo ".DS_Store" >> .gitignore ==> ne pas save
 git init ==> fichier caché a ignorer
 git add . ==> on chosit tout ce qui reste dans le dossier
 git status ==> verification avant la save
+
+git commit -m "Backend : API santé, postes et critères" ==> message de save + légende
+git log --oneline ==> liste du contenue de l'album
+
+----- Inistallation Node.JS -----
+
+cd ~/dev/scout-ol
+npm create vite@latest frontend -- --template react-ts --no-interactive
+==> choisi une salle préfab + type.script
+cd frontend
+npm install // installe npm
+npm run dev
+
 
