@@ -19,9 +19,16 @@ ls -a ==> liste les fichiers même cachés
 
 ----- A exécuter à chaque fois avant de commencer -----
 
+# PyCharm
 cd ~/dev/scout-ol/backend
 source .venv/bin/activate
 fastapi dev main.py
+
+# VScode 1er terminal
+npm run dev
+# VScode 2nd terminal
+cd ~/dev/scout-ol
+git log --oneline
 
 ----- Lien API -----
 
@@ -57,4 +64,9 @@ cd frontend
 npm install // installe npm
 npm run dev
 
+----- PHOTO -----
 
+cd ~/dev/scout-ol
+git add .
+git status
+git commit -m "..."
