@@ -475,7 +475,7 @@ CRITERES_EVALUATION = {
         },
 
         "Introduction": {
-            "MOF_INTRO_01": ""
+            "MOF_INTRO_01": "Le 10 moderne est un « accélérateur de déséquilibre ». Il peut être :"
         },
 
         "Atouts":{
@@ -682,7 +682,7 @@ CRITERES_EVALUATION = {
         },
 
         "Citation":{
-            "AVC_CIT_01": "Aujourd’hui, la vraie différence au très haut niveau ne se fait plus uniquement sur la vitesse. Elle se fait sur la qualité des choix dans les 20 derniers mètres."
+    "AVC_CIT_01": "La vraie rupture au très haut niveau ne se fait plus uniquement sur la finition. Elle se fait sur la capacité à influencer le jeu collectif en plus de marquer."
         }
     }
 }
