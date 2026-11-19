@@ -11,7 +11,11 @@ def verifier_sante():
 
 @app.get("/api/postes")
 def lister_postes():
-    return MAPPING_POSTES
+    postes = {} # dico vide
+    for code, famille in MAPPING_POSTES.items():
+        if code != "Aucun":
+            postes[code] = famille # on garde que les code + famille filtré
+    return postes
 
 @app.get("/api/criteres/{poste}") # {} car partie variable
 def critere_poste(poste: str):

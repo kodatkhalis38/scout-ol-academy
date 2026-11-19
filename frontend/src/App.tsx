@@ -4,7 +4,7 @@ function App() {
   // mémoire de l'écran 
   // poste --> ce qu'il y a dans la mémoire
   // setPostes --> outils pour la modifier
-  const [postes, setPostes] = useState({}) 
+  const [postes, setPostes] = useState<Record<string, string>>({})
 
   useEffect(() => {
     // on va chercher les postes dans la mémoire du serveur
@@ -13,7 +13,14 @@ function App() {
       .then((data) => setPostes(data)) // on range dans la mémoire 
   }, [])
 
-  return <p>Poste reçus: {JSON.stringify(postes)}</p> // affiche le contenu de la mémoire
+  return ( // affiche le contenu de la mémoire
+    <ul>
+      {Object.entries(postes).map(([code, famille]) => (
+        <li key={code}>{code} : {famille}</li>
+      ))}
+    </ul>
+  )
 }
+
 
 export default App
