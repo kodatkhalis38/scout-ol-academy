@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { Card, CardContent } from "@/components/ui/card"   // ← CHANGÉ (ajout)
 
 function App() {
   // mémoire de l'écran 
@@ -17,21 +18,20 @@ function App() {
 
     // --- FOND ---
     // min-h-screen --> hauteur de l'écran
-    // bg-slate-950 --> couleur de fond
+    // bg-[#081B3B] --> couleur de fond (bleu nuit OL)
     // p-8 --> marge intérieure
     // text-slate-100 --> couleur du texte
 
     // --- TITRE ---
     // text-3xl --> taille du texte
-    // font-bold --> texte en gras
+    // font-titre --> police OL Stadium (jamais en gras)
     // mb-6 --> marge en bas
 
-    // --- PANNEAU ---
-    // rounded-xl --> coins arrondis
-    // border --> bordure
-    // border-white/10 --> couleur de la bordure
-    // bg-white/5 --> couleur de fond
-    // p-6 --> marge intérieure
+    // --- PANNEAU (Card shadcn) ---
+    // déjà fournis par la Card : coins arrondis, contour fin, marges intérieures
+    // max-w-sm --> largeur maximum
+    // bg-white/5 --> couleur de fond (remplace le gris de shadcn)
+    // text-base --> taille de texte normale (la Card met text-sm par défaut)
 
     // --- LISTE ---
     // flex --> disposition en ligne
@@ -48,16 +48,18 @@ function App() {
         Scout OL
       </h1>
 
-      <div className="max-w-sm rounded-xl border border-white/10 bg-white/5 p-6"> {/* panneau */}
-        <ul>
-          {Object.entries(postes).map(([code, famille]) => (
-            <li key={code} className="flex justify-between rounded-md px-3 py-2 odd:bg-white/5"> {/* liste */}
-              <span className="font-semibold">{code}</span>
-              <span className="text-slate-400">{famille}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Card className="max-w-sm bg-white/5 text-base"> {/* panneau */}
+        <CardContent>
+          <ul>
+            {Object.entries(postes).map(([code, famille]) => (
+              <li key={code} className="flex justify-between rounded-md px-3 py-2 odd:bg-white/5"> {/* liste */}
+                <span className="font-semibold">{code}</span>
+                <span className="text-slate-400">{famille}</span>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
     </div>
   )
 
