@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
+import { ListeCriteres, type Critere } from "@/components/ListeCriteres"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 function App() {
 
@@ -8,7 +10,9 @@ function App() {
 
   const [postes, setPostes] = useState<Record<string, string>>({}) // mémoire des postes
   const [posteChoisi, setPosteChoisi] = useState<string | null>(null) // mémoire poste choisi
-  const CATEGORIES = ["Technique", "Tactique", "Athlétique", "Mental"] // liste catégories
+  const CATEGORIES = ["Technique", "Tactique", "Athlétique", "Mental", "Atouts"] // liste catégories
+  const [citation, setCitation] = useState("") // mémoire de la citation du poste (un texte)
+  const [introduction, setIntroduction] = useState("") // mémoire de l'introduction (un texte)
 
 
   useEffect(() => {
@@ -21,18 +25,20 @@ function App() {
   // --- CRITERES ---
 
   const [criteres, setCriteres] = useState<Record<string, Record<string, Critere>>>({}) // mémoire critère
-  type Critere = { court: string; long: string } // forme d'un critère, telle que la cuisine l'envoie
 
 
   useEffect(() => {
     if (posteChoisi === null) return // aucun poste choisi → on ne demande rien
     fetch(`/api/criteres/${posteChoisi}`)  // chemin de l'API
       .then((response) => response.json())
-      .then((data) => setCriteres(data))
+      .then((data) => {
+        setCriteres(data) // critères
+        setCitation(Object.values<string>(data.Citation ?? {})[0] ?? "") // citation
+        setIntroduction(Object.values<string>(data.Introduction ?? {})[0] ?? "") // introduction
+      })
   }, [posteChoisi]) // se relance à chaque nouveau poste
 
-  return ( // affiche le contenu de la mémoire
-
+  return (
 
     <div className="min-h-screen bg-[#081B3B] p-4 md:p-8 text-slate-100">  {/* fond */}
 
@@ -40,51 +46,13 @@ function App() {
         Scout OL
       </h1>
 
-
       {posteChoisi !== null && postes[posteChoisi] === "Gardiens" && (
         <p className="mb-4 text-[#E3B341]">Critères gardiens à venir</p>
       )}
 
       <Card className="max-w-sm bg-white/5 text-base"> {/* panneau */}
 
-        {/* --- CRITERES : une Card par catégorie --- */}
-
-        {/* BOUCLE 1 : pour chaque catégorie de la liste */}
-        {CATEGORIES.map((categorie) =>
-
-          /* AFFICHER SEULEMENT SI : la cuisine a envoyé cette catégorie.
-             Gardien ou aucun poste choisi → rien du tout, pas de Card vide. */
-          criteres[categorie] && (
-
-            /* key : identifiant unique exigé par React dans une boucle */
-            <Card key={categorie} className="mt-6 bg-white/5 text-base">
-              <CardContent className="gap-4">
-
-                {/* Titre de section */}
-                <h2 className="border-b border-white/10 pb-2 text-sm font-bold text-slate-300">
-                  {categorie}
-                </h2>
-
-                {/* TÉLÉPHONE D'ABORD */}
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-
-                  {/* BOUCLE 2 : pour chaque critère de la catégorie.
-                    Object.entries = .items() */}
-                  {Object.entries(criteres[categorie]).map(([id, critere]) => (
-
-                    /* Une carte par critère */
-                    <div key={id} className="rounded-xl bg-white/5 p-3 font-bold ring-1 ring-white/10">
-                      {critere.long}
-                    </div>
-                  ))}
-                </div>
-
-              </CardContent>
-            </Card>
-          )
-        )}
-
-        {/* LISTE DES POSTES */}
+        {/* --- LISTE DES POSTES --- */}
         <CardContent>
           <ul>
             {Object.entries(postes).map(([code, famille]) => (
@@ -103,13 +71,59 @@ function App() {
           </ul>
         </CardContent>
       </Card>
+
+      {/* --- CITATION + INTRODUCTION --- */}
+      {citation && (
+        <div className="mt-6 flex flex-col gap-4 md:flex-row">
+
+          {/* Citation */}
+          <p className="flex-1 rounded-xl border-l-4 border-[#BB8027] bg-[#BB8027]/10 px-4 py-3 text-lg leading-snug">
+            {citation}
+          </p>
+
+          {/* Introduction */}
+          <div className="rounded-xl bg-white/5 px-4 py-3 text-sm leading-relaxed text-slate-300 ring-1 ring-white/10 md:w-[420px]">
+            <span className="mb-1 block text-xs font-bold text-slate-400">Introduction</span>
+            {introduction}
+          </div>
+
+        </div>
+      )}
+
+      {/* --- CRITÈRES EN ONGLETS --- */}
+      {criteres["Technique"] && (
+        <Tabs defaultValue="Technique" className="mt-6"> {/* bôite qui contient tout */}
+
+          <div className="overflow-x-auto pb-2">
+            <TabsList variant="line"> {/* la rangée de boutons */}
+              {CATEGORIES.map((categorie) => (
+                <TabsTrigger // un bouton d'onglet
+                  key={categorie}
+                  value={categorie}
+                  className="text-base after:bg-[#E70039]"
+                >
+                  {categorie}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </div>
+
+          {CATEGORIES.map((categorie) => (
+            <TabsContent key={categorie} value={categorie}> {/* le contenu de l'onglet actif */}
+              <ListeCriteres titre={categorie} criteres={criteres[categorie] ?? {}} />
+            </TabsContent>
+          ))}
+
+        </Tabs>
+      )}
+
     </div>
   )
 
   // --- FOND ---
   // min-h-screen --> hauteur de l'écran
   // bg-[#081B3B] --> couleur de fond (bleu nuit OL)
-  // p-8 --> marge intérieure
+  // p-4 md:p-8 --> marge intérieure : 16 px sur téléphone, 32 px dès 768 px   ← CHANGÉ
   // text-slate-100 --> couleur du texte
 
   // --- TITRE ---
