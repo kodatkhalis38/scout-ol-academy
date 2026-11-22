@@ -34,30 +34,57 @@ function App() {
   return ( // affiche le contenu de la mémoire
 
 
-    <div className="min-h-screen bg-[#081B3B] p-8 text-slate-100">  {/* fond */}
+    <div className="min-h-screen bg-[#081B3B] p-4 md:p-8 text-slate-100">  {/* fond */}
 
       <h1 className="mb-6 text-3xl font-titre"> {/* titre */}
         Scout OL
       </h1>
 
-      <p className="mb-4 text-slate-400">Poste choisi : {posteChoisi ?? "aucun"}</p>
-      <p className="mb-4 text-slate-400">Catégories reçues : {Object.keys(criteres).join(", ")}</p>
+
       {posteChoisi !== null && postes[posteChoisi] === "Gardiens" && (
         <p className="mb-4 text-[#E3B341]">Critères gardiens à venir</p>
       )}
 
-      {CATEGORIES.map((categorie) => (
-        <div key={categorie} className="mt-6">
-          <h2 className="font-bold">{categorie}</h2>
-          {Object.entries(criteres[categorie] ?? {}).map(([id, critere]) => (
-            <p key={id}>{critere.long}</p>
-          ))}
-        </div>
-
-      ))}
-
       <Card className="max-w-sm bg-white/5 text-base"> {/* panneau */}
 
+        {/* --- CRITERES : une Card par catégorie --- */}
+
+        {/* BOUCLE 1 : pour chaque catégorie de la liste */}
+        {CATEGORIES.map((categorie) =>
+
+          /* AFFICHER SEULEMENT SI : la cuisine a envoyé cette catégorie.
+             Gardien ou aucun poste choisi → rien du tout, pas de Card vide. */
+          criteres[categorie] && (
+
+            /* key : identifiant unique exigé par React dans une boucle */
+            <Card key={categorie} className="mt-6 bg-white/5 text-base">
+              <CardContent className="gap-4">
+
+                {/* Titre de section */}
+                <h2 className="border-b border-white/10 pb-2 text-sm font-bold text-slate-300">
+                  {categorie}
+                </h2>
+
+                {/* TÉLÉPHONE D'ABORD */}
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+
+                  {/* BOUCLE 2 : pour chaque critère de la catégorie.
+                    Object.entries = .items() */}
+                  {Object.entries(criteres[categorie]).map(([id, critere]) => (
+
+                    /* Une carte par critère */
+                    <div key={id} className="rounded-xl bg-white/5 p-3 font-bold ring-1 ring-white/10">
+                      {critere.long}
+                    </div>
+                  ))}
+                </div>
+
+              </CardContent>
+            </Card>
+          )
+        )}
+
+        {/* LISTE DES POSTES */}
         <CardContent>
           <ul>
             {Object.entries(postes).map(([code, famille]) => (
