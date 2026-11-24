@@ -1,4 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card"
+import { Notation, type Note } from "@/components/Notation"
 
 export type Critere = { court: string; long: string }
 
@@ -6,9 +7,13 @@ export type Critere = { court: string; long: string }
 export function ListeCriteres({
     titre,
     criteres,
+    notes,
+    noter
 }: {
     titre: string
     criteres: Record<string, Critere>
+    notes: Record<string, Note>
+    noter: (id: string, valeur: Note) => void
 }) {
     return (
         <Card className="bg-white/5 text-base">
@@ -24,8 +29,10 @@ export function ListeCriteres({
 
                     {/* Une carte par critère */}
                     {Object.entries(criteres).map(([id, critere]) => (
-                        <div key={id} className="rounded-xl bg-white/5 p-3 font-bold ring-1 ring-white/10">
-                            {critere.long}
+                        <div key={id} className="flex flex-col gap-2 rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                            <span className="font-bold">{critere.long}</span>
+                            {/* boutons notations avec une note définie */}
+                            <Notation note={notes[id]} quandClic={(valeur) => noter(id, valeur)} />
                         </div>
                     ))}
                 </div>

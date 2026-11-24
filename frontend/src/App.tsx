@@ -3,6 +3,8 @@ import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { ListeCriteres, type Critere } from "@/components/ListeCriteres"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { type Note } from "@/components/Notation" // mémoire des notes
+import { Synthese } from "./components/Synthese"
 
 function App() {
 
@@ -10,10 +12,9 @@ function App() {
 
   const [postes, setPostes] = useState<Record<string, string>>({}) // mémoire des postes
   const [posteChoisi, setPosteChoisi] = useState<string | null>(null) // mémoire poste choisi
-  const CATEGORIES = ["Technique", "Tactique", "Athlétique", "Mental", "Atouts"] // liste catégories
+  const CATEGORIES = ["Technique", "Tactique", "Athlétique", "Mental"] // liste catégories
   const [citation, setCitation] = useState("") // mémoire de la citation du poste (un texte)
   const [introduction, setIntroduction] = useState("") // mémoire de l'introduction (un texte)
-
 
   useEffect(() => {
     // on va chercher les postes dans la mémoire du serveur
@@ -23,7 +24,6 @@ function App() {
   }, [])
 
   // --- CRITERES ---
-
   const [criteres, setCriteres] = useState<Record<string, Record<string, Critere>>>({}) // mémoire critère
 
 
@@ -37,6 +37,16 @@ function App() {
         setIntroduction(Object.values<string>(data.Introduction ?? {})[0] ?? "") // introduction
       })
   }, [posteChoisi]) // se relance à chaque nouveau poste
+
+
+  // --- NOTES ---
+
+  const [notes, setNotes] = useState<Record<string, Note>>({}) // mémoire des notes
+
+  // quand le scout clique sur un bouton : on garde toutes les notes déjà données, et on change celle de ce critère
+  function noter(id: string, valeur: Note) {
+    setNotes({ ...notes, [id]: valeur })
+  }
 
   return (
 
@@ -105,14 +115,51 @@ function App() {
                   {categorie}
                 </TabsTrigger>
               ))}
+
+              <TabsTrigger value="Atouts" className="text-base after:bg-[#E70039]"> {/* Atouts / à part */}
+                Atouts
+              </TabsTrigger>
             </TabsList>
           </div>
 
           {CATEGORIES.map((categorie) => (
             <TabsContent key={categorie} value={categorie}> {/* le contenu de l'onglet actif */}
-              <ListeCriteres titre={categorie} criteres={criteres[categorie] ?? {}} />
+              {/* liste des critères à gauche, synthèse à droite (l'une sous l'autre sur téléphone) */}
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px]">
+                <ListeCriteres
+                  titre={categorie}
+                  criteres={criteres[categorie] ?? {}}
+                  notes={notes}   // toutes les notes déjà données
+                  noter={noter}   // la fonction à appeler au clic
+                />
+                <Synthese
+                  titre={categorie}
+                  criteres={criteres[categorie] ?? {}}
+                  notes={notes}
+                />
+              </div>
             </TabsContent>
           ))}
+
+          {/* Onglet Atouts */}
+          <TabsContent value="Atouts">
+            <Card className="bg-white/5 text-base">
+              <CardContent className="gap-4">
+                <h2 className="border-b border-white/10 pb-2 text-sm font-bold text-slate-300">
+                  Atouts
+                </h2>
+
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                  {Object.entries(criteres["Atouts"] ?? {}).map(([id, profil]) => (
+                    <div key={id} className="flex flex-col gap-1 rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                      <span className="font-titre text-lg tracking-wide">{profil.court}</span>
+                      <span className="text-sm text-slate-400">{profil.long}</span>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
         </Tabs>
       )}
