@@ -6,12 +6,12 @@ import { type Note } from "@/components/Notation" // mémoire des notes
 import { Synthese } from "./components/Synthese"
 import { CarteJoueur, type Joueur, type Pied } from "@/components/CarteJoueur"
 import { CartePostes, type PostesJoueur } from "@/components/CartePostes"
+import { CarteObservation, type Observation, type Support } from "@/components/CarteObservation"
 
 
 function App() {
 
   // --- POSTES ---
-
   const [postes, setPostes] = useState<Record<string, string>>({}) // mémoire des postes
   // postes du joueur (1 à 3) + aisance : tout vide au départ
   const [postesJoueur, setPostesJoueur] = useState<PostesJoueur>({
@@ -51,30 +51,35 @@ function App() {
 
 
   // --- NOTES ---
-
-  const [notes, setNotes] = useState<Record<string, Note>>({}) // mémoire des notes
-
   // quand le scout clique sur un bouton : on garde toutes les notes déjà données, et on change celle de ce critère
+  const [notes, setNotes] = useState<Record<string, Note>>({}) // mémoire des notes
   function noter(id: string, valeur: Note) {
     setNotes({ ...notes, [id]: valeur })
   }
 
-
   // --- JOUEUR ---
-
   // mémoire du joueur : toutes les cases existent dès le départ, vides
   const [joueur, setJoueur] = useState<Joueur>({
     prenom: "", nom: "", naissance: "", nationalite: "", club: "", equipe: "",
   })
-
-  // quand le scout tape dans une case : on garde tout le joueur, et on change seulement ce tiroir
   function changerJoueur(champ: keyof Joueur, texte: string) {
     setJoueur({ ...joueur, [champ]: texte })
   }
 
-
   // pied fort : null = rien de choisi pour l'instant
   const [pied, setPied] = useState<Pied | null>(null)
+
+
+  // --- OBSERVATION ---
+  // mémoire du match observé : toutes les cases vides au départ
+  const [observation, setObservation] = useState<Observation>({
+    date: "", adversaire: "", competition: "", lieu: "", duree: "", conditions: "",
+  })
+  function changerObservation(champ: keyof Observation, texte: string) {
+    setObservation({ ...observation, [champ]: texte })
+  }
+
+  const [support, setSupport] = useState<Support | null>(null)
 
   return (
 
@@ -127,6 +132,9 @@ function App() {
             </TabsTrigger>
           </TabsList>
         </div>
+        {posteChoisi == null && (
+          <p className="mb-4 text-[#E3B341]">Choisis le poste 1 dans Identité pour afficher les critères</p>
+        )}
 
 
         {/* Onglet Identité : les cartes l'une sous l'autre sur téléphone, côte à côte sur grand écran */}
@@ -142,6 +150,12 @@ function App() {
               postesJoueur={postesJoueur}
               changerPoste={changerPoste}
               codes={Object.keys(postes)}
+            />
+            <CarteObservation
+              observation={observation}
+              changerObservation={changerObservation}
+              support={support}
+              choisirSupport={setSupport}
             />
           </div>
         </TabsContent>
