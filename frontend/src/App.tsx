@@ -1,17 +1,28 @@
 import { useEffect, useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
-import { cn } from "@/lib/utils"
 import { ListeCriteres, type Critere } from "@/components/ListeCriteres"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { type Note } from "@/components/Notation" // mémoire des notes
 import { Synthese } from "./components/Synthese"
+import { CarteJoueur, type Joueur, type Pied } from "@/components/CarteJoueur"
+import { CartePostes, type PostesJoueur } from "@/components/CartePostes"
+
 
 function App() {
 
   // --- POSTES ---
 
   const [postes, setPostes] = useState<Record<string, string>>({}) // mémoire des postes
-  const [posteChoisi, setPosteChoisi] = useState<string | null>(null) // mémoire poste choisi
+  // postes du joueur (1 à 3) + aisance : tout vide au départ
+  const [postesJoueur, setPostesJoueur] = useState<PostesJoueur>({
+    poste1: "", aisance1: "", poste2: "", aisance2: "", poste3: "", aisance3: "",
+  })
+  function changerPoste(champ: keyof PostesJoueur, texte: string) {
+    setPostesJoueur({ ...postesJoueur, [champ]: texte })
+  }
+
+  // le poste choisi = le poste 1 (case vide → null : aucun poste choisi)
+  const posteChoisi = postesJoueur.poste1 === "" ? null : postesJoueur.poste1
   const CATEGORIES = ["Technique", "Tactique", "Athlétique", "Mental"] // liste catégories
   const [citation, setCitation] = useState("") // mémoire de la citation du poste (un texte)
   const [introduction, setIntroduction] = useState("") // mémoire de l'introduction (un texte)
@@ -48,6 +59,23 @@ function App() {
     setNotes({ ...notes, [id]: valeur })
   }
 
+
+  // --- JOUEUR ---
+
+  // mémoire du joueur : toutes les cases existent dès le départ, vides
+  const [joueur, setJoueur] = useState<Joueur>({
+    prenom: "", nom: "", naissance: "", nationalite: "", club: "", equipe: "",
+  })
+
+  // quand le scout tape dans une case : on garde tout le joueur, et on change seulement ce tiroir
+  function changerJoueur(champ: keyof Joueur, texte: string) {
+    setJoueur({ ...joueur, [champ]: texte })
+  }
+
+
+  // pied fort : null = rien de choisi pour l'instant
+  const [pied, setPied] = useState<Pied | null>(null)
+
   return (
 
     <div className="min-h-screen bg-[#081B3B] p-4 md:p-8 text-slate-100">  {/* fond */}
@@ -59,28 +87,6 @@ function App() {
       {posteChoisi !== null && postes[posteChoisi] === "Gardiens" && (
         <p className="mb-4 text-[#E3B341]">Critères gardiens à venir</p>
       )}
-
-      <Card className="max-w-sm bg-white/5 text-base"> {/* panneau */}
-
-        {/* --- LISTE DES POSTES --- */}
-        <CardContent>
-          <ul>
-            {Object.entries(postes).map(([code, famille]) => (
-              <li
-                key={code}
-                onClick={() => setPosteChoisi(code)}
-                className={cn(
-                  "flex cursor-pointer justify-between rounded-md px-3 py-2",
-                  code === posteChoisi ? "bg-[#E70039]/20 ring-1 ring-[#E70039]/50" : "odd:bg-white/5"
-                )}
-              >
-                <span className="font-semibold">{code}</span>
-                <span className="text-slate-400">{famille}</span>
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
 
       {/* --- CITATION + INTRODUCTION --- */}
       {citation && (
@@ -101,68 +107,85 @@ function App() {
       )}
 
       {/* --- CRITÈRES EN ONGLETS --- */}
-      {criteres["Technique"] && (
-        <Tabs defaultValue="Technique" className="mt-6"> {/* bôite qui contient tout */}
-
-          <div className="overflow-x-auto pb-2">
-            <TabsList variant="line"> {/* la rangée de boutons */}
-              {CATEGORIES.map((categorie) => (
-                <TabsTrigger // un bouton d'onglet
-                  key={categorie}
-                  value={categorie}
-                  className="text-base after:bg-[#E70039]"
-                >
-                  {categorie}
-                </TabsTrigger>
-              ))}
-
-              <TabsTrigger value="Atouts" className="text-base after:bg-[#E70039]"> {/* Atouts / à part */}
-                Atouts
+      <Tabs defaultValue="Identité" className="mt-6"> {/* bôite qui contient tout */}
+        <div className="overflow-x-auto pb-2">
+          <TabsList variant="line"> {/* la rangée de boutons */}
+            <TabsTrigger value="Identité" className="text-base after:bg-[#E70039]">
+              Identité
+            </TabsTrigger>
+            {CATEGORIES.map((categorie) => (
+              <TabsTrigger // un bouton d'onglet
+                key={categorie}
+                value={categorie}
+                className="text-base after:bg-[#E70039]"
+              >
+                {categorie}
               </TabsTrigger>
-            </TabsList>
+            ))}
+            <TabsTrigger value="Atouts" className="text-base after:bg-[#E70039]"> {/* Atouts / à part */}
+              Atouts
+            </TabsTrigger>
+          </TabsList>
+        </div>
+
+
+        {/* Onglet Identité : les cartes l'une sous l'autre sur téléphone, côte à côte sur grand écran */}
+        <TabsContent value="Identité">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <CarteJoueur
+              joueur={joueur}
+              changerJoueur={changerJoueur}
+              pied={pied}
+              choisirPied={setPied}
+            />
+            <CartePostes
+              postesJoueur={postesJoueur}
+              changerPoste={changerPoste}
+              codes={Object.keys(postes)}
+            />
           </div>
+        </TabsContent>
 
-          {CATEGORIES.map((categorie) => (
-            <TabsContent key={categorie} value={categorie}> {/* le contenu de l'onglet actif */}
-              {/* liste des critères à gauche, synthèse à droite (l'une sous l'autre sur téléphone) */}
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px]">
-                <ListeCriteres
-                  titre={categorie}
-                  criteres={criteres[categorie] ?? {}}
-                  notes={notes}   // toutes les notes déjà données
-                  noter={noter}   // la fonction à appeler au clic
-                />
-                <Synthese
-                  titre={categorie}
-                  criteres={criteres[categorie] ?? {}}
-                  notes={notes}
-                />
-              </div>
-            </TabsContent>
-          ))}
-
-          {/* Onglet Atouts */}
-          <TabsContent value="Atouts">
-            <Card className="bg-white/5 text-base">
-              <CardContent className="gap-4">
-                <h2 className="border-b border-white/10 pb-2 text-sm font-bold text-slate-300">
-                  Atouts
-                </h2>
-
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                  {Object.entries(criteres["Atouts"] ?? {}).map(([id, profil]) => (
-                    <div key={id} className="flex flex-col gap-1 rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                      <span className="font-titre text-lg tracking-wide">{profil.court}</span>
-                      <span className="text-sm text-slate-400">{profil.long}</span>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+        {CATEGORIES.map((categorie) => (
+          <TabsContent key={categorie} value={categorie}> {/* le contenu de l'onglet actif */}
+            {/* liste des critères à gauche, synthèse à droite (l'une sous l'autre sur téléphone) */}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px]">
+              <ListeCriteres
+                titre={categorie}
+                criteres={criteres[categorie] ?? {}}
+                notes={notes}   // toutes les notes déjà données
+                noter={noter}   // la fonction à appeler au clic
+              />
+              <Synthese
+                titre={categorie}
+                criteres={criteres[categorie] ?? {}}
+                notes={notes}
+              />
+            </div>
           </TabsContent>
+        ))}
 
-        </Tabs>
-      )}
+        {/* Onglet Atouts */}
+        <TabsContent value="Atouts">
+          <Card className="bg-white/5 text-base">
+            <CardContent className="gap-4">
+              <h2 className="border-b border-white/10 pb-2 text-sm font-bold text-slate-300">
+                Atouts
+              </h2>
+
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                {Object.entries(criteres["Atouts"] ?? {}).map(([id, profil]) => (
+                  <div key={id} className="flex flex-col gap-1 rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                    <span className="font-titre text-lg tracking-wide">{profil.court}</span>
+                    <span className="text-sm text-slate-400">{profil.long}</span>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+      </Tabs>
 
     </div>
   )
