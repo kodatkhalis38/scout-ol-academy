@@ -1,13 +1,17 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { type Critere } from "@/components/ListeCriteres"
 import { couleurNote, type Note } from "@/components/Notation"
+import { Textarea } from "@/components/ui/textarea"
 
 // carte de synthèse d'une catégorie : moyenne, répartition, compteurs
-export function Synthese({ titre, criteres, notes }: {
+export function Synthese({ titre, criteres, notes, commentaire, changerCommentaire }: {
     titre: string
     criteres: Record<string, Critere>
     notes: Record<string, Note>
+    commentaire: string
+    changerCommentaire: (texte: string) => void
 }) {
+
 
     // --- CALCULS ---
     const ids = Object.keys(criteres) // les identifiants des critères de l'onglet (LAT_TEC_01, LAT_TEC_02…)
@@ -73,6 +77,18 @@ export function Synthese({ titre, criteres, notes }: {
                     <div>{nonObserves} non observé(s) </div>
                     <div>{pasEncore} pas encore observé(s) - exclus de la moyenne</div>
                 </span>
+
+
+                {/* commentaire du scout : ce qu'il a vu dans cette catégorie */}
+                <label className="flex flex-col gap-1">
+                    <span className="text-xs text-slate-400">Commentaire du scout</span>
+                    <Textarea
+                        value={commentaire}
+                        onChange={(e) => changerCommentaire(e.target.value)}
+                        placeholder="Ce que tu as vu dans cette catégorie…"
+                        className="min-h-28"
+                    />
+                </label>
 
             </CardContent>
         </Card>

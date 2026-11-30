@@ -3,6 +3,7 @@ import { Champ } from "@/components/Champ"
 import { Choix } from "@/components/Choix"
 import { cn } from "@/lib/utils"
 
+
 // le contexte du match observé : un tiroir par information, tout en texte
 export type Observation = {
     date: string

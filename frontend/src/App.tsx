@@ -7,6 +7,8 @@ import { Synthese } from "./components/Synthese"
 import { CarteJoueur, type Joueur, type Pied } from "@/components/CarteJoueur"
 import { CartePostes, type PostesJoueur } from "@/components/CartePostes"
 import { CarteObservation, type Observation, type Support } from "@/components/CarteObservation"
+import { AvisFinal, type Recommandation } from "@/components/AvisFinal"
+import { Bandeau } from "@/components/Bandeau"
 
 
 function App() {
@@ -57,6 +59,13 @@ function App() {
     setNotes({ ...notes, [id]: valeur })
   }
 
+  // --- COMMENTAIRES ---
+  // un texte par catégorie (Technique, Tactique…) : rien tant que le scout n'a rien écrit
+  const [commentaires, setCommentaires] = useState<Record<string, string>>({})
+  function commenter(categorie: string, texte: string) {
+    setCommentaires({ ...commentaires, [categorie]: texte })
+  }
+
   // --- JOUEUR ---
   // mémoire du joueur : toutes les cases existent dès le départ, vides
   const [joueur, setJoueur] = useState<Joueur>({
@@ -81,6 +90,15 @@ function App() {
 
   const [support, setSupport] = useState<Support | null>(null)
 
+
+  // --- AVIS FINAL ---
+  // recommandation : null = rien de choisi ; résumé : vide au départ
+  const [recommandation, setRecommandation] = useState<Recommandation | null>(null)
+  const [resume, setResume] = useState("")
+
+
+
+
   return (
 
     <div className="min-h-screen bg-[#081B3B] p-4 md:p-8 text-slate-100">  {/* fond */}
@@ -88,6 +106,8 @@ function App() {
       <h1 className="mb-6 text-3xl font-titre"> {/* titre */}
         Scout OL
       </h1>
+
+      <Bandeau joueur={joueur} pied={pied} postesJoueur={postesJoueur} /> {/* bandeau */}
 
       {posteChoisi !== null && postes[posteChoisi] === "Gardiens" && (
         <p className="mb-4 text-[#E3B341]">Critères gardiens à venir</p>
@@ -98,7 +118,7 @@ function App() {
         <div className="mt-6 flex flex-col gap-4 md:flex-row">
 
           {/* Citation */}
-          <p className="flex-1 rounded-xl border-l-4 border-[#BB8027] bg-[#BB8027]/10 px-4 py-3 text-lg leading-snug">
+          <p className="flex-1 rounded-xl border-l-4 border-[#BB8027] bg-[#BB8027]/10 px-4 py-3 text-base leading-snug md:text-lg">
             {citation}
           </p>
 
@@ -133,7 +153,7 @@ function App() {
           </TabsList>
         </div>
         {posteChoisi == null && (
-          <p className="mb-4 text-[#E3B341]">Choisis le poste 1 dans Identité pour afficher les critères</p>
+          <p className="mb-4 text-sm text-slate-400">Choisis le poste 1 dans Identité pour afficher les critères</p>
         )}
 
 
@@ -160,6 +180,7 @@ function App() {
           </div>
         </TabsContent>
 
+        {/* --- SYNTHESE --- */}
         {CATEGORIES.map((categorie) => (
           <TabsContent key={categorie} value={categorie}> {/* le contenu de l'onglet actif */}
             {/* liste des critères à gauche, synthèse à droite (l'une sous l'autre sur téléphone) */}
@@ -174,13 +195,15 @@ function App() {
                 titre={categorie}
                 criteres={criteres[categorie] ?? {}}
                 notes={notes}
+                commentaire={commentaires[categorie] ?? ""}
+                changerCommentaire={(texte) => commenter(categorie, texte)}
               />
             </div>
           </TabsContent>
         ))}
 
         {/* Onglet Atouts */}
-        <TabsContent value="Atouts">
+        <TabsContent value="Atouts" className="flex flex-col gap-6">
           <Card className="bg-white/5 text-base">
             <CardContent className="gap-4">
               <h2 className="border-b border-white/10 pb-2 text-sm font-bold text-slate-300">
@@ -197,6 +220,12 @@ function App() {
               </div>
             </CardContent>
           </Card>
+          <AvisFinal
+            recommandation={recommandation}
+            choisirRecommandation={setRecommandation}
+            resume={resume}
+            changerResume={setResume}
+          />
         </TabsContent>
 
       </Tabs>

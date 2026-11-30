@@ -12,8 +12,8 @@ export type Joueur = {
     equipe: string
 }
 
-export type Pied = "Droitier" | "Gaucher" | "NO"
-const PIEDS: Pied[] = ["Droitier", "Gaucher", "NO"]
+export type Pied = "Droit" | "Gauche" | "NO"
+const PIEDS: Pied[] = ["Droit", "Gauche", "NO"]
 
 // carte « Joueur » de l'onglet Identité
 export function CarteJoueur({ joueur, changerJoueur, pied, choisirPied }: {
