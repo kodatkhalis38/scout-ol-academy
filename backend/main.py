@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from config_criteres import MAPPING_POSTES, CRITERES_EVALUATION
+from modeles import Rapport
 
 # region INITIALISATION API
 
@@ -21,5 +22,14 @@ def lister_postes():
 def critere_poste(poste: str):
     famille_poste = MAPPING_POSTES.get(poste, "Aucun")
     return CRITERES_EVALUATION.get(famille_poste, {})
+
+
+# les rapports reçus, gardés en mémoire
+rapports: list[Rapport] = []
+
+@app.post("/api/rapports")  # post = la salle envoie
+def recevoir_rapport(rapport: Rapport):
+    rapports.append(rapport)
+    return rapport
 
 # endregion
