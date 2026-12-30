@@ -1,0 +1,276 @@
+id,nom,categorie,type_competition,pays
+FR1,Ligue 1,Professionnelle,Championnat,France
+FR2,Ligue 2,Professionnelle,Championnat,France
+NAT,National,Professionnelle,Championnat,France
+N2,National 2,Amateur,Championnat,France
+N3,National 3,Amateur,Championnat,France
+FRR1,Régional 1,Amateur,Championnat,France
+CDF,Coupe de France,Professionnelle,Coupe,France
+TDC,Trophée des Champions,Professionnelle,Coupe,France
+U19N,Championnat National U19,Jeunes,Championnat,France
+U17N,Championnat National U17,Jeunes,Championnat,France
+FRU18R,Régional 1 U18,Jeunes,Championnat,France
+FRU17R,Régional 1 U17,Jeunes,Championnat,France
+FRU16R,Régional 1 U16,Jeunes,Championnat,France
+FRU15R,Régional 1 U15,Jeunes,Championnat,France
+GAMB,Coupe Gambardella,Jeunes,Coupe,France
+FRIL15,Interligues U15,Jeunes,Tournoi,France
+ENG1,Premier League,Professionnelle,Championnat,Angleterre
+ENG2,EFL Championship,Professionnelle,Championnat,Angleterre
+ENG3,EFL League One,Professionnelle,Championnat,Angleterre
+ENG4,EFL League Two,Professionnelle,Championnat,Angleterre
+ENG5,National League,Amateur,Championnat,Angleterre
+ENGFAC,FA Cup,Professionnelle,Coupe,Angleterre
+ENGLC,EFL Cup,Professionnelle,Coupe,Angleterre
+ENGTR,EFL Trophy,Professionnelle,Coupe,Angleterre
+ENGCS,Community Shield,Professionnelle,Coupe,Angleterre
+PL2,Premier League 2,Jeunes,Championnat,Angleterre
+U18PL,U18 Premier League,Jeunes,Championnat,Angleterre
+ENGYA,EFL Youth Alliance,Jeunes,Championnat,Angleterre
+ENGFAY,FA Youth Cup,Jeunes,Coupe,Angleterre
+ENGPLC,Premier League Cup,Jeunes,Coupe,Angleterre
+ENGPLIC,Premier League International Cup,Jeunes,Coupe,Angleterre
+ENGU18C,U18 Premier League Cup,Jeunes,Coupe,Angleterre
+ESP1,LaLiga,Professionnelle,Championnat,Espagne
+ESP2,LaLiga Hypermotion,Professionnelle,Championnat,Espagne
+ESP3,Primera Federación,Professionnelle,Championnat,Espagne
+ESP4,Segunda Federación,Amateur,Championnat,Espagne
+ESP5,Tercera Federación,Amateur,Championnat,Espagne
+ESPCDR,Copa del Rey,Professionnelle,Coupe,Espagne
+ESPSC,Supercopa de España,Professionnelle,Coupe,Espagne
+DHJ,División de Honor Juvenil,Jeunes,Championnat,Espagne
+ESPLNJ,Liga Nacional Juvenil,Jeunes,Championnat,Espagne
+ESPCRJ,Copa del Rey Juvenil,Jeunes,Coupe,Espagne
+ESPCCJ,Copa de Campeones Juvenil,Jeunes,Coupe,Espagne
+ITA1,Serie A,Professionnelle,Championnat,Italie
+ITA2,Serie B,Professionnelle,Championnat,Italie
+ITA3,Serie C,Professionnelle,Championnat,Italie
+ITA4,Serie D,Amateur,Championnat,Italie
+ITACI,Coppa Italia,Professionnelle,Coupe,Italie
+ITASC,Supercoppa Italiana,Professionnelle,Coupe,Italie
+PRIMA,Primavera 1,Jeunes,Championnat,Italie
+PRIMA2,Primavera 2,Jeunes,Championnat,Italie
+ITAU18,Campionato Under 18 Serie A e B,Jeunes,Championnat,Italie
+ITAU17,Campionato Under 17 Serie A e B,Jeunes,Championnat,Italie
+ITACIP,Coppa Italia Primavera,Jeunes,Coupe,Italie
+GER1,Bundesliga,Professionnelle,Championnat,Allemagne
+GER2,2. Bundesliga,Professionnelle,Championnat,Allemagne
+GER3,3. Liga,Professionnelle,Championnat,Allemagne
+GER4,Regionalliga,Amateur,Championnat,Allemagne
+GERPOK,DFB-Pokal,Professionnelle,Coupe,Allemagne
+GERSC,DFL-Supercup,Professionnelle,Coupe,Allemagne
+U19DE,U19 DFB-Nachwuchsliga,Jeunes,Championnat,Allemagne
+U17DE,U17 DFB-Nachwuchsliga,Jeunes,Championnat,Allemagne
+GERPJ,DFB-Pokal der Junioren,Jeunes,Coupe,Allemagne
+POR1,Liga Portugal,Professionnelle,Championnat,Portugal
+POR2,Liga Portugal 2,Professionnelle,Championnat,Portugal
+POR3,Liga 3,Amateur,Championnat,Portugal
+PORTP,Taça de Portugal,Professionnelle,Coupe,Portugal
+PORTL,Taça da Liga,Professionnelle,Coupe,Portugal
+PORST,Supertaça Cândido de Oliveira,Professionnelle,Coupe,Portugal
+PORREV,Liga Revelação U23,Jeunes,Championnat,Portugal
+PORU19,Campeonato Nacional Juniores A U19,Jeunes,Championnat,Portugal
+PORU17,Campeonato Nacional Juniores B U17,Jeunes,Championnat,Portugal
+NED1,Eredivisie,Professionnelle,Championnat,Pays-Bas
+NED2,Eerste Divisie,Professionnelle,Championnat,Pays-Bas
+NEDCUP,KNVB Beker,Professionnelle,Coupe,Pays-Bas
+NEDSC,Johan Cruijff Schaal,Professionnelle,Coupe,Pays-Bas
+NEDU19,Onder 19 Divisie 1,Jeunes,Championnat,Pays-Bas
+NEDU17,Onder 17 Divisie 1,Jeunes,Championnat,Pays-Bas
+BEL1,Jupiler Pro League,Professionnelle,Championnat,Belgique
+BEL2,Challenger Pro League,Professionnelle,Championnat,Belgique
+BELCUP,Coupe de Belgique,Professionnelle,Coupe,Belgique
+SCO1,Scottish Premiership,Professionnelle,Championnat,Écosse
+SCO2,Scottish Championship,Professionnelle,Championnat,Écosse
+SCOCUP,Scottish Cup,Professionnelle,Coupe,Écosse
+SCOLC,Scottish League Cup,Professionnelle,Coupe,Écosse
+SUI1,Super League,Professionnelle,Championnat,Suisse
+SUI2,Challenge League,Professionnelle,Championnat,Suisse
+SUICUP,Coupe de Suisse,Professionnelle,Coupe,Suisse
+AUT1,Bundesliga autrichienne,Professionnelle,Championnat,Autriche
+AUT2,2. Liga,Professionnelle,Championnat,Autriche
+AUTCUP,ÖFB-Cup,Professionnelle,Coupe,Autriche
+TUR1,Süper Lig,Professionnelle,Championnat,Turquie
+TUR2,1. Lig,Professionnelle,Championnat,Turquie
+TURCUP,Coupe de Turquie,Professionnelle,Coupe,Turquie
+GRE1,Super League Grèce,Professionnelle,Championnat,Grèce
+DEN1,Superliga,Professionnelle,Championnat,Danemark
+DEN2,1. Division,Professionnelle,Championnat,Danemark
+SWE1,Allsvenskan,Professionnelle,Championnat,Suède
+SWE2,Superettan,Professionnelle,Championnat,Suède
+NOR1,Eliteserien,Professionnelle,Championnat,Norvège
+NOR2,OBOS-ligaen,Professionnelle,Championnat,Norvège
+FIN1,Veikkausliiga,Professionnelle,Championnat,Finlande
+ISL1,Besta deild,Professionnelle,Championnat,Islande
+FRO1,Betri deildin,Amateur,Championnat,Îles Féroé
+IRL1,League of Ireland Premier Division,Professionnelle,Championnat,Irlande
+NIR1,NIFL Premiership,Professionnelle,Championnat,Irlande du Nord
+WAL1,Cymru Premier,Professionnelle,Championnat,Pays de Galles
+CZE1,Chance Liga,Professionnelle,Championnat,Tchéquie
+SVK1,Niké liga,Professionnelle,Championnat,Slovaquie
+POL1,Ekstraklasa,Professionnelle,Championnat,Pologne
+POL2,I liga,Professionnelle,Championnat,Pologne
+HUN1,NB I,Professionnelle,Championnat,Hongrie
+ROU1,SuperLiga,Professionnelle,Championnat,Roumanie
+BUL1,Parva Liga,Professionnelle,Championnat,Bulgarie
+CRO1,HNL,Professionnelle,Championnat,Croatie
+SRB1,SuperLiga Serbie,Professionnelle,Championnat,Serbie
+SVN1,PrvaLiga,Professionnelle,Championnat,Slovénie
+BIH1,Premijer liga BiH,Professionnelle,Championnat,Bosnie-Herzégovine
+MNE1,Prva crnogorska liga,Professionnelle,Championnat,Monténégro
+MKD1,Prva Liga Macédoine,Professionnelle,Championnat,Macédoine du Nord
+ALB1,Kategoria Superiore,Professionnelle,Championnat,Albanie
+KOS1,Superliga Kosovo,Professionnelle,Championnat,Kosovo
+UKR1,Premier League ukrainienne,Professionnelle,Championnat,Ukraine
+RUS1,Premier League russe,Professionnelle,Championnat,Russie
+BLR1,Premier League biélorusse,Professionnelle,Championnat,Biélorussie
+MDA1,Super Liga Moldavie,Professionnelle,Championnat,Moldavie
+GEO1,Erovnuli Liga,Professionnelle,Championnat,Géorgie
+ARM1,Premier League arménienne,Professionnelle,Championnat,Arménie
+AZE1,Premier League azerbaïdjanaise,Professionnelle,Championnat,Azerbaïdjan
+KAZ1,Premier League kazakhe,Professionnelle,Championnat,Kazakhstan
+ISR1,Ligat ha'Al,Professionnelle,Championnat,Israël
+CYP1,First Division chypriote,Professionnelle,Championnat,Chypre
+MLT1,Premier League maltaise,Professionnelle,Championnat,Malte
+LTU1,A Lyga,Professionnelle,Championnat,Lituanie
+LVA1,Virslīga,Professionnelle,Championnat,Lettonie
+EST1,Meistriliiga,Professionnelle,Championnat,Estonie
+LUX1,BGL Ligue,Amateur,Championnat,Luxembourg
+AND1,Primera Divisió,Amateur,Championnat,Andorre
+SMR1,Campionato Sammarinese,Amateur,Championnat,Saint-Marin
+GIB1,Gibraltar Football League,Amateur,Championnat,Gibraltar
+LIECUP,Coupe du Liechtenstein,Amateur,Coupe,Liechtenstein
+BRA1,Brasileirão Série A,Professionnelle,Championnat,Brésil
+BRA2,Brasileirão Série B,Professionnelle,Championnat,Brésil
+BRA3,Brasileirão Série C,Professionnelle,Championnat,Brésil
+BRACDB,Copa do Brasil,Professionnelle,Coupe,Brésil
+BRAPAU,Campeonato Paulista,Professionnelle,Championnat,Brésil
+BRACAR,Campeonato Carioca,Professionnelle,Championnat,Brésil
+BRAMIN,Campeonato Mineiro,Professionnelle,Championnat,Brésil
+BRAGAU,Campeonato Gaúcho,Professionnelle,Championnat,Brésil
+BRAU20,Brasileirão Sub-20,Jeunes,Championnat,Brésil
+BRAU17,Brasileirão Sub-17,Jeunes,Championnat,Brésil
+BRACSP,Copa São Paulo de Futebol Júnior,Jeunes,Tournoi,Brésil
+ARG1,Liga Profesional,Professionnelle,Championnat,Argentine
+ARG2,Primera Nacional,Professionnelle,Championnat,Argentine
+ARGCUP,Copa Argentina,Professionnelle,Coupe,Argentine
+ARGRES,Torneo de Reserva,Jeunes,Championnat,Argentine
+URU1,Primera División Uruguay,Professionnelle,Championnat,Uruguay
+CHI1,Primera División Chili,Professionnelle,Championnat,Chili
+COL1,Primera A,Professionnelle,Championnat,Colombie
+ECU1,LigaPro Serie A,Professionnelle,Championnat,Équateur
+PAR1,Primera División Paraguay,Professionnelle,Championnat,Paraguay
+PER1,Liga 1 Pérou,Professionnelle,Championnat,Pérou
+BOL1,División Profesional Bolivie,Professionnelle,Championnat,Bolivie
+VEN1,Liga FUTVE,Professionnelle,Championnat,Venezuela
+USA1,Major League Soccer,Professionnelle,Championnat,États-Unis
+USA2,MLS Next Pro,Professionnelle,Championnat,États-Unis
+USA3,USL Championship,Professionnelle,Championnat,États-Unis
+USACUP,US Open Cup,Professionnelle,Coupe,États-Unis
+USANXT,MLS NEXT,Jeunes,Championnat,États-Unis
+CAN1,Canadian Premier League,Professionnelle,Championnat,Canada
+CANCUP,Championnat canadien,Professionnelle,Coupe,Canada
+MEX1,Liga MX,Professionnelle,Championnat,Mexique
+MEX2,Liga de Expansión MX,Professionnelle,Championnat,Mexique
+CRC1,Primera División Costa Rica,Professionnelle,Championnat,Costa Rica
+HON1,Liga Nacional Honduras,Professionnelle,Championnat,Honduras
+GUA1,Liga Nacional Guatemala,Professionnelle,Championnat,Guatemala
+JAM1,Jamaica Premier League,Professionnelle,Championnat,Jamaïque
+MAR1,Botola Pro,Professionnelle,Championnat,Maroc
+ALG1,Ligue 1 Algérie,Professionnelle,Championnat,Algérie
+TUN1,Ligue 1 Tunisie,Professionnelle,Championnat,Tunisie
+EGY1,Egyptian Premier League,Professionnelle,Championnat,Égypte
+RSA1,Premiership sud-africaine,Professionnelle,Championnat,Afrique du Sud
+NGA1,Nigeria Premier Football League,Professionnelle,Championnat,Nigeria
+GHA1,Ghana Premier League,Professionnelle,Championnat,Ghana
+SEN1,Ligue 1 Sénégal,Professionnelle,Championnat,Sénégal
+CIV1,Ligue 1 Côte d'Ivoire,Professionnelle,Championnat,Côte d'Ivoire
+CMR1,Elite One,Professionnelle,Championnat,Cameroun
+MLI1,Ligue 1 Mali,Professionnelle,Championnat,Mali
+GUI1,Ligue 1 Guinée,Professionnelle,Championnat,Guinée
+BFA1,Ligue 1 Burkina Faso,Professionnelle,Championnat,Burkina Faso
+COD1,Linafoot,Professionnelle,Championnat,RD Congo
+ANG1,Girabola,Professionnelle,Championnat,Angola
+TAN1,Premier League tanzanienne,Professionnelle,Championnat,Tanzanie
+KSA1,Saudi Pro League,Professionnelle,Championnat,Arabie saoudite
+KSA2,Saudi First Division League,Professionnelle,Championnat,Arabie saoudite
+QAT1,Qatar Stars League,Professionnelle,Championnat,Qatar
+UAE1,UAE Pro League,Professionnelle,Championnat,Émirats arabes unis
+IRN1,Persian Gulf Pro League,Professionnelle,Championnat,Iran
+IRQ1,Iraq Stars League,Professionnelle,Championnat,Irak
+UZB1,Super League Ouzbékistan,Professionnelle,Championnat,Ouzbékistan
+JPN1,J1 League,Professionnelle,Championnat,Japon
+JPN2,J2 League,Professionnelle,Championnat,Japon
+JPNHS,Championnat national lycéen,Jeunes,Tournoi,Japon
+KOR1,K League 1,Professionnelle,Championnat,Corée du Sud
+KOR2,K League 2,Professionnelle,Championnat,Corée du Sud
+CHN1,Chinese Super League,Professionnelle,Championnat,Chine
+AUS1,A-League Men,Professionnelle,Championnat,Australie
+IND1,Indian Super League,Professionnelle,Championnat,Inde
+THA1,Thai League 1,Professionnelle,Championnat,Thaïlande
+UCL,UEFA Champions League,Professionnelle,Coupe,International
+UEL,UEFA Europa League,Professionnelle,Coupe,International
+UECL,UEFA Conference League,Professionnelle,Coupe,International
+UESC,Supercoupe de l'UEFA,Professionnelle,Coupe,International
+UYL,UEFA Youth League,Jeunes,Coupe,International
+CWC,Coupe du monde des clubs FIFA,Professionnelle,Coupe,International
+FIC,Coupe intercontinentale FIFA,Professionnelle,Coupe,International
+LIB,Copa Libertadores,Professionnelle,Coupe,International
+SUD,Copa Sudamericana,Professionnelle,Coupe,International
+RECO,Recopa Sudamericana,Professionnelle,Coupe,International
+LIB20,Copa Libertadores U20,Jeunes,Coupe,International
+U20IC,Coupe intercontinentale U20,Jeunes,Coupe,International
+CCC,CONCACAF Champions Cup,Professionnelle,Coupe,International
+LGC,Leagues Cup,Professionnelle,Coupe,International
+CAFCL,CAF Champions League,Professionnelle,Coupe,International
+CAFCC,Coupe de la Confédération CAF,Professionnelle,Coupe,International
+CAFSC,Supercoupe de la CAF,Professionnelle,Coupe,International
+ACLE,AFC Champions League Elite,Professionnelle,Coupe,International
+ACL2,AFC Champions League Two,Professionnelle,Coupe,International
+OFCCL,OFC Champions League,Professionnelle,Coupe,International
+ACCC,Coupe arabe des clubs champions,Professionnelle,Coupe,International
+CDM,Coupe du monde,Professionnelle,Sélections,International
+CDMQ,Qualifications Coupe du monde,Professionnelle,Sélections,International
+EURO,Championnat d'Europe,Professionnelle,Sélections,International
+EUROQ,Qualifications Euro,Professionnelle,Sélections,International
+UNL,Ligue des nations UEFA,Professionnelle,Sélections,International
+COPA,Copa América,Professionnelle,Sélections,International
+CAN,Coupe d'Afrique des nations,Professionnelle,Sélections,International
+CANQ,Qualifications CAN,Professionnelle,Sélections,International
+CHAN,Championnat d'Afrique des nations,Professionnelle,Sélections,International
+ASIA,Coupe d'Asie des nations,Professionnelle,Sélections,International
+GOLD,Gold Cup,Professionnelle,Sélections,International
+CNL,Ligue des nations CONCACAF,Professionnelle,Sélections,International
+OFCNC,Coupe d'Océanie des nations,Professionnelle,Sélections,International
+ARAB,Coupe arabe de la FIFA,Professionnelle,Sélections,International
+FINAL,Finalissima,Professionnelle,Sélections,International
+AMI,Matchs amicaux internationaux,Professionnelle,Sélections,International
+JO,Tournoi olympique de football,Jeunes,Sélections,International
+EURO21,Euro Espoirs U21,Jeunes,Sélections,International
+EURO21Q,Qualifications Euro Espoirs U21,Jeunes,Sélections,International
+EURO19,Euro U19,Jeunes,Sélections,International
+EURO17,Euro U17,Jeunes,Sélections,International
+CDM20,Coupe du monde U20,Jeunes,Sélections,International
+CDM17,Coupe du monde U17,Jeunes,Sélections,International
+SUD20,Championnat sud-américain U20,Jeunes,Sélections,International
+SUD17,Championnat sud-américain U17,Jeunes,Sélections,International
+CAN20,CAN U20,Jeunes,Sélections,International
+CAN17,CAN U17,Jeunes,Sélections,International
+CAN23,CAN U23,Jeunes,Sélections,International
+ASIA23,Coupe d'Asie U23,Jeunes,Sélections,International
+ASIA20,Coupe d'Asie U20,Jeunes,Sélections,International
+ASIA17,Coupe d'Asie U17,Jeunes,Sélections,International
+CON20,Championnat CONCACAF U20,Jeunes,Sélections,International
+CON17,Championnat CONCACAF U17,Jeunes,Sélections,International
+OFC19,Championnat OFC U19,Jeunes,Sélections,International
+OFC16,Championnat OFC U16,Jeunes,Sélections,International
+AMIJ,Matchs amicaux sélections jeunes,Jeunes,Sélections,International
+REVELLO,Tournoi Maurice Revello,Jeunes,Tournoi,International
+MONTAIGU,Mondial Football Montaigu U16,Jeunes,Tournoi,International
+CROIX,Tournoi international de Croix U19,Jeunes,Tournoi,International
+VIAR,Torneo di Viareggio,Jeunes,Tournoi,International
+BLUES,Blue Stars/FIFA Youth Cup,Jeunes,Tournoi,International
+FUTURE,Future Cup,Jeunes,Tournoi,International
+ALKASS,Al Kass International Cup,Jeunes,Tournoi,International
+NAZIONI,Torneo delle Nazioni,Jeunes,Tournoi,International
+NEXTGEN,Next Gen Cup,Jeunes,Tournoi,International

@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from config_criteres import MAPPING_POSTES, CRITERES_EVALUATION
 from modeles import Rapport, Joueur
-from base import Base, moteur, Session, JoueurBD, RapportBD, NoteBD
+from base import Base, moteur, Session, JoueurBD, RapportBD, NoteBD, NationBD, CompetitionBD, ClubBD
 from sqlalchemy import select, func
 from datetime import date
 
@@ -129,9 +129,12 @@ def creer_rapport(session, rapport: Rapport, joueur_id: int) -> RapportBD:
         joueur_id=joueur_id,
         club=rapport.joueur.club,
         equipe=rapport.joueur.equipe,
-        poste1=postes.poste1, aisance1=postes.aisance1,
-        poste2=postes.poste2, aisance2=postes.aisance2,
-        poste3=postes.poste3, aisance3=postes.aisance3,
+        poste1=postes.poste1, 
+        aisance1=postes.aisance1,
+        poste2=postes.poste2, 
+        aisance2=postes.aisance2,
+        poste3=postes.poste3, 
+        aisance3=postes.aisance3,
         date_match=obs.date,
         adversaire=obs.adversaire,
         competition=obs.competition,
@@ -172,5 +175,27 @@ def creer_notes(session, rapport: Rapport, rapport_id: int):
                 statut = "Noté"
 
             session.add(NoteBD(rapport_id=rapport_id, critere=critere, categorie=categorie, note=valeur, statut=statut))
+
+# endregion
+
+
+
+# region REFERENTIELS
+
+# la liste des nations, de A à Z, avec l'adresse de leur drapeau
+@app.get("/api/nations")
+def lister_nations():
+    with Session() as session:
+        requete = select(NationBD).order_by(NationBD.nom)
+        nations = session.scalars(requete).all()
+        liste = []
+        for nation in nations:
+            drapeau = f"https://flagcdn.com/w80/{nation.code}.png"
+            liste.append({
+                "code": nation.code,
+                "nom": nation.nom,
+                "drapeau": drapeau,
+            })
+        return liste
 
 # endregion
