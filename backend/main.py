@@ -198,4 +198,42 @@ def lister_nations():
             })
         return liste
 
+# la liste des compétitions, de A à Z
+@app.get("/api/competitions")
+def lister_competitions():
+    with Session() as session:
+        requete = select(CompetitionBD).order_by(CompetitionBD.nom)
+        competitions = session.scalars(requete).all()
+        liste = []
+        for competition in competitions:
+            liste.append({
+                "id": competition.id,
+                "nom": competition.nom,
+                "categorie": competition.categorie,
+                "type_competition": competition.type_competition,
+                "pays": competition.pays,
+                "logo": competition.logo,
+            })
+        return liste
+
+
+# les clubs dont le nom contient le texte tapé par le scout (20 au maximum)
+@app.get("/api/clubs")
+def lister_clubs(recherche: str = ""):
+    with Session() as session:
+        requete = select(ClubBD)
+        requete = requete.where(ClubBD.nom.icontains(recherche))
+        requete = requete.order_by(ClubBD.nom)
+        requete = requete.limit(20)
+        clubs = session.scalars(requete).all()
+        liste = []
+        for club in clubs:
+            liste.append({
+                "id": club.id,
+                "nom": club.nom,
+                "competition_id": club.competition_id,
+                "logo": club.logo,
+            })
+        return liste
+
 # endregion
